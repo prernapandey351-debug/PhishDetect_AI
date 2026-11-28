@@ -12,7 +12,6 @@ BASE_DIR = Path(__file__).resolve().parent
 # path to the trained model
 MODEL_PATH = BASE_DIR / "phishdetect_model.joblib"
 
-
 def load_model():
 
     if not MODEL_PATH.exists():

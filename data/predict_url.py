@@ -10,8 +10,7 @@ from features import extract_features, FEATURE_NAMES
 BASE_DIR = Path(__file__).resolve().parent
 
 # Trained model ka path
-MODEL_PATH =
-BASE_DIR.parent /"phishdetect_model.joblib"
+MODEL_PATH = BASE_DIR.parent / "phishdetect_model.joblib"
 
 
 def load_model():
