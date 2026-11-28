@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishDetect AI | Security Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #111c30;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .nav a:hover {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #94a3b8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #17243a;
+            padding: 24px;
+            border: 1px solid #263852;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #38bdf8;
+            font-size: 25px;
+        }
+
+        .panel {
+            background: #17243a;
+            border: 1px solid #263852;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-bottom: 15px;
+        }
+
+        .panel p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 18px 0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0b1120;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0b1120;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .result p {
+            margin: 10px 0;
+        }
+
+        .feature {
+            border-bottom: 1px solid #263852;
+            padding: 10px 0;
+        }
+
+        .error {
+            color: #f87171;
+            margin-top: 15px;
+        }
+
+        footer {
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">🛡️ PhishDetect AI</div>
+
+        <nav class="nav">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#scanner">URL Scanner</a>
+            <a href="#features">Features</a>
+            <a href="#about">About Project</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <section class="header" id="dashboard">
+            <h1>Security Dashboard</h1>
+            <p>AI Based Phishing URL Detection System</p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Detection Engine</h3>
+                <h2>Random Forest</h2>
+            </div>
+
+            <div class="card">
+                <h3>URL Features</h3>
+                <h2>14 Features</h2>
+            </div>
+
+            <div class="card">
+                <h3>Analysis Type</h3>
+                <h2>URL Based</h2>
+            </div>
+        </section>
+
+        <section class="panel" id="scanner">
+            <h2>🔍 Scan a Website URL</h2>
+            <p>Enter a URL below to analyze its phishing risk.</p>
+
+            <form method="POST" action="/">
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+                <button type="submit">Scan URL →</button>
+            </form>
+
+            {% if result %}
+            <div class="result">
+                <h2>Scan Result</h2>
+                <p><strong>URL:</strong> {{ result.url }}</p>
+                <p><strong>Prediction:</strong> {{ result.prediction }}</p>
+                <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+
+                <h3 id="features">URL Feature Analysis</h3>
+
+                {% for name, value in result.features.items() %}
+                <div class="feature">
+                    {{ name }} : {{ value }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <p class="error">Scan Error: {{ error }}</p>
+            {% endif %}
+        </section>
+
+        <section class="panel" id="about">
+            <h2>About PhishDetect AI</h2>
+            <p>
+                PhishDetect AI is an AI-based phishing URL detection
+                system that uses URL features and a Random Forest
+                machine learning classifier to identify suspicious URLs.
+            </p>
+        </section>
+
+        <footer>
+            PhishDetect AI | B.Tech AI & ML Project
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html> 

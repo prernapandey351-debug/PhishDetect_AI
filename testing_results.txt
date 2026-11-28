@@ -1,0 +1,53 @@
+PHISHDETECT AI
+MANUAL TESTING RESULTS
+
+Project: AI-Based Phishing URL Detection System
+
+1. TEST CASE – GOOGLE
+
+URL: https://www.google.com
+Expected Result: Legitimate
+Predicted Result: Legitimate
+Confidence: 99.68%
+Status: Passed
+
+2. TEST CASE – MICROSOFT
+
+URL: https://www.microsoft.com
+Expected Result: Legitimate
+Predicted Result: Legitimate
+Confidence: 99.65%
+Status: Passed
+
+3. TEST CASE – WIKIPEDIA
+
+URL: https://www.wikipedia.org
+Expected Result: Legitimate
+Predicted Result: Legitimate
+Confidence: 99.65%
+Status: Passed
+
+4. TEST CASE – SUSPICIOUS URL 1
+
+URL: Synthetic suspicious URL example
+Expected Result: Phishing
+Predicted Result: Phishing
+Confidence: 100%
+Status: Passed
+
+5. TEST CASE – SUSPICIOUS URL 2
+
+URL: Synthetic suspicious URL example
+Expected Result: Phishing
+Predicted Result: Phishing
+Confidence: 100%
+Status: Passed
+
+SUMMARY
+
+Total Test Cases: 5
+Legitimate URL Tests: 3
+Phishing URL Tests: 2
+Observed Correct Predictions: 5
+
+Note: These are manual test observations. Confidence values are model outputs and do not guarantee prediction correctness on real-world URLs.
